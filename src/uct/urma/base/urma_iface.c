@@ -60,7 +60,7 @@ static urma_jfr_wr_t __thread g_wrs[UCT_IBP_MAX_RECV_WRS + 1] = {0};
 static urma_sge_t __thread g_src_sge_buf[UCT_IBP_MAX_RECV_WRS] = {0};
 
 ucs_config_field_t uct_urma_iface_config_table[] = {
-    {"", "MAX_NUM_EPS=256", NULL,
+    {"", "", NULL,
      ucs_offsetof(uct_urma_iface_config_t, super), UCS_CONFIG_TYPE_TABLE(uct_iface_config_table)},
 
     {"SEG_SIZE", "8192",
