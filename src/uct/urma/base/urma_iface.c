@@ -455,72 +455,72 @@ static ucs_status_t uct_urma_get_info_from_active_speed(urma_speed_t active_spee
     switch (active_speed) {
         case URMA_SP_10M:
             *c = 5000e-9;
-            *signal_rate = 10e6;
+            *signal_rate = 2.5e6;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_100M:
             *c = 4500e-9;
-            *signal_rate = 100e6;
+            *signal_rate = 25e6;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_1G:
             *c = 4000e-9;
-            *signal_rate = 1e9;
+            *signal_rate = 250e6;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_2_5G:
             *c = 3200e-9;
-            *signal_rate = 2.5e9;
+            *signal_rate = 675e6;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_5G:
             *c = 2600e-9;
-            *signal_rate = 5e9;
+            *signal_rate = 1.25e9;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_10G:
             *c = 1300e-9;
-            *signal_rate = 10e9;
+            *signal_rate = 2.5e9;
             *encoding = 8.0 / 10.0;
             break;
         case URMA_SP_14G:
             *c = 1200e-9;
-            *signal_rate = 14e9;
+            *signal_rate = 3.5e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_25G:
             *c = 1200e-9;
-            *signal_rate = 25e9;
+            *signal_rate = 6.25e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_40G:
             *c = 1000e-9;
-            *signal_rate = 40e9;
+            *signal_rate = 10e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_50G:
             *c = 1000e-9;
-            *signal_rate = 50e9;
+            *signal_rate = 12.5e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_100G:
             *c = 600e-9;
-            *signal_rate = 100e9;
+            *signal_rate = 25e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_200G:
             *c = 400e-9;
-            *signal_rate = 200e9;
+            *signal_rate = 50e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_400G:
-            *c = 300e-9;
-            *signal_rate = 400e9;
+            *c = 800e-9;
+            *signal_rate = 100e9;
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_800G:
             *c = 200e-9;
-            *signal_rate = 800e9;
+            *signal_rate = 200e9;
             *encoding = 64.0 / 66.0;
             break;
         default:
@@ -550,7 +550,6 @@ void uct_urma_iface_release_desc(uct_recv_desc_t *self, void *desc)
 
 ucs_status_t uct_urma_base_iface_query(uct_urma_iface_t *iface, uct_iface_attr_t *iface_attr)
 {
-    static const uint8_t urma_port_widths[] = {0, 1, 4, 0, 8, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 2};
     uct_urma_md_t *md = ucs_derived_of(iface->super.md, uct_urma_md_t);
     double encoding, signal_rate, wire_speed;
     const uct_urma_device_spec_t* spec = NULL;
@@ -570,18 +569,10 @@ ucs_status_t uct_urma_base_iface_query(uct_urma_iface_t *iface, uct_iface_attr_t
     active_width = dev->dev_attr.port_attr[iface->port_num - dev->first_port].active_width;
     active_speed = dev->dev_attr.port_attr[iface->port_num - dev->first_port].active_speed;
     active_mtu = dev->dev_attr.port_attr[iface->port_num - dev->first_port].active_mtu;
-
-    if ((active_width >= ucs_static_array_size(urma_port_widths)) ||
-        (urma_port_widths[active_width] == 0)) {
-        ucs_warn("Invalid active width on %s:%d: %d, assuming 1x",
-                 dev->dev_name, iface->port_num, active_width);
-        width = 1;
-    } else {
-        width = urma_port_widths[active_width];
-    }
+    width = (uint8_t)active_width;
 
     status = uct_urma_get_info_from_active_speed(active_speed, &(iface_attr->latency.c),
-                                               &encoding, &signal_rate);
+                                                 &encoding, &signal_rate);
     if (status != UCS_OK) {
         return status;
     }
@@ -714,7 +705,7 @@ static UCS_F_ALWAYS_INLINE size_t uct_urma_iface_max_get_zcopy(const uct_urma_if
 }
 
 static inline void uct_urma_init_iface_reads_count(uct_urma_iface_t *iface,
-                                                 const uct_urma_iface_config_t *config)
+                                                   const uct_urma_iface_config_t *config)
 {
     if ((config->tx.max_get_bytes == UCS_MEMUNITS_INF) ||
         (config->tx.max_get_bytes == UCS_MEMUNITS_AUTO)) {
