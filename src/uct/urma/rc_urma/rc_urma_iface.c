@@ -48,7 +48,7 @@ static ucs_stats_class_t uct_rc_urma_iface_stats_class = {
 #endif /* ENABLE_STATS */
 
 ucs_config_field_t uct_rc_urma_iface_config_table[] = {
-    {"URMA_", "", NULL,
+    {"RC_URMA_", "MAX_NUM_EPS=48", NULL,
      ucs_offsetof(uct_rc_urma_iface_config_t, super),
      UCS_CONFIG_TYPE_TABLE(uct_urma_iface_config_table)},
 

@@ -45,7 +45,7 @@ static void UCS_CLASS_DELETE_FUNC_NAME(uct_um_urma_iface_t)(uct_iface_t*);
 static void uct_um_urma_iface_free_async_comps(uct_um_urma_iface_t *iface);
 
 ucs_config_field_t uct_um_urma_iface_config_table[] = {
-    {"URMA_", "", NULL,
+    {"UM_URMA_", "", NULL,
     ucs_offsetof(uct_um_urma_iface_config_t, super),
     UCS_CONFIG_TYPE_TABLE(uct_urma_iface_config_table)},
 
