@@ -519,7 +519,7 @@ static ucs_status_t uct_urma_get_info_from_active_speed(urma_speed_t active_spee
             *encoding = 64.0 / 66.0;
             break;
         case URMA_SP_800G:
-            *c = 200e-9;
+            *c = 800e-9;
             *signal_rate = 200e9;
             *encoding = 64.0 / 66.0;
             break;
