@@ -21,7 +21,8 @@
 
 #define UCT_URMA_CONFIG_PREFIX "URMA_"
 #define UCT_URMA_MD_PACKED_RKEY_SIZE  sizeof(uct_urma_seg_info_t)
-#define UB_URMA_MAX_PRIORITY 5
+#define URMA_RTP_DEFAULT_PRIORITY 2
+#define URMA_UTP_DEFAULT_PRIORITY 2
 #define HASH_LEN 7
 
 extern ucs_status_t hash_status[HASH_LEN];

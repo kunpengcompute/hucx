@@ -1321,7 +1321,7 @@ ucs_status_t uct_rc_urma_ep_create_jetty(uct_rc_urma_iface_t *iface, uct_rc_urma
             }
         },
         .trans_mode             = URMA_TM_RC,
-        .priority               = UB_URMA_MAX_PRIORITY, /* Highest priority */
+        .priority               = URMA_RTP_DEFAULT_PRIORITY, /* default priority */
         .max_sge                = iface->super.config.max_send_sge,
         .max_inline_data        = iface->super.config.max_inline,
         .rnr_retry              = URMA_TYPICAL_RNR_RETRY,
