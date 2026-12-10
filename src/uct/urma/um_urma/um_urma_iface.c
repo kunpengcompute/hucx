@@ -690,7 +690,7 @@ static ucs_status_t uct_um_urma_create_urma_resources(uct_um_urma_iface_t *iface
     urma_jfs_cfg_t jfs_cfg = {
         .depth = iface->super.config.tx_max_wr,
         .trans_mode = URMA_TM_UM,
-        .priority = UB_URMA_MAX_PRIORITY,
+        .priority = URMA_UTP_DEFAULT_PRIORITY,
         .max_sge = iface->super.config.max_send_sge,
         .max_inline_data = iface->super.config.max_inline,
         .rnr_retry = URMA_TYPICAL_RNR_RETRY,
